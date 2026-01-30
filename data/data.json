@@ -1,0 +1,22 @@
+{
+    "vittoria": {
+        "points": 1365,
+        "streak": 0,
+        "maxStreak": 0,
+        "tasks": {},
+        "badges": [],
+        "sanctions": [],
+        "rewards": [],
+        "lastActive": null
+    },
+    "natale": {
+        "points": 925,
+        "streak": 0,
+        "maxStreak": 0,
+        "tasks": {},
+        "badges": [],
+        "sanctions": [],
+        "rewards": [],
+        "lastActive": null
+    }
+}

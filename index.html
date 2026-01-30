@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏡 Maison Caccioppoli - Team Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0f1a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #252542;
+            --accent-pink: #ff2d75;
+            --accent-cyan: #00f5ff;
+            --accent-yellow: #ffe600;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-orange: #ff8c00;
+            --accent-red: #ef4444;
+            --text-white: #ffffff;
+            --text-muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --shadow-neon: 0 0 30px rgba(0, 245, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 45, 117, 0.08) 0%, transparent 60%);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 45, 117, 0.5)); }
+        }
+
+        .login-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+        }
+
+        .profile-cards {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .profile-card {
+            background: var(--bg-card);
+            border: 2px solid transparent;
+            border-radius: 24px;
+            padding: 40px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.05));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-card:hover::before { opacity: 1; }
+
+        .profile-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .profile-card.vittoria { border-color: var(--accent-pink); }
+        .profile-card.vittoria:hover { box-shadow: 0 0 40px rgba(255, 45, 117, 0.4); }
+        .profile-card.natale { border-color: var(--accent-cyan); }
+        .profile-card.natale:hover { box-shadow: 0 0 40px rgba(0, 245, 255, 0.4); }
+        .profile-card.papa { border-color: var(--accent-yellow); }
+        .profile-card.papa:hover { box-shadow: 0 0 40px rgba(255, 230, 0, 0.4); }
+
+        .profile-avatar {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .profile-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Password Modal */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .password-modal.active { display: flex; }
+
+        .password-box {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--accent-cyan);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .password-box h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .password-box .avatar {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .pin-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        .pin-input input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-family: 'Fredoka', sans-serif;
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .pin-input input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+        }
+
+        .password-error {
+            color: var(--accent-red);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 24px;
+        }
+
+        .password-cancel {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-white);
+            padding: 12px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .password-cancel:hover { background: rgba(255,255,255,0.1); }
+
+        /* Sanction Banner */
+        .sanction-banner {
+            display: none;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            animation: pulseBanner 2s infinite;
+        }
+
+        .sanction-banner.active { display: block; }
+
+        @keyframes pulseBanner {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .sanction-banner .sanction-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .sanction-banner .sanction-item {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .welcome-section h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .welcome-section .date {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .logout-btn, .refresh-btn, .shop-btn {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-white);
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover, .refresh-btn:hover, .shop-btn:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.05);
+        }
+
+        .shop-btn {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            color: #000;
+            font-weight: 700;
+            border: none;
+        }
+
+        .sync-status {
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            margin-top: 5px;
+        }
+
+        .sync-status.error { color: var(--accent-pink); }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+
+        .stat-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-value.negative {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* Leaderboard */
+        .leaderboard {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .leaderboard h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .leaderboard-items {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .leaderboard-item {
+            text-align: center;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            min-width: 150px;
+        }
+
+        .leaderboard-item.winner {
+            background: linear-gradient(135deg, rgba(255, 230, 0, 0.2), rgba(255, 140, 0, 0.1));
+            border: 2px solid var(--accent-yellow);
+        }
+
+        .leaderboard-item .avatar { font-size: 2.5rem; }
+        .leaderboard-item .name { font-weight: 600; margin: 10px 0 5px; }
+        .leaderboard-item .points {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-yellow);
+        }
+
+        /* Level Section */
+        .level-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .level-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .level-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        .level-text h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .level-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-pink));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Tasks */
+        .tasks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .task-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .section-header.morning { background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 230, 0, 0.1)); }
+        .section-header.afternoon { background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(168, 85, 247, 0.1)); }
+        .section-header.evening { background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(255, 45, 117, 0.1)); }
+        .section-header.hygiene { background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(0, 245, 255, 0.1)); }
+        .section-header.weekend { background: linear-gradient(135deg, rgba(255, 45, 117, 0.2), rgba(255, 230, 0, 0.1)); }
+        .section-header.dogs { background: linear-gradient(135deg, rgba(139, 69, 19, 0.3), rgba(255, 140, 0, 0.2)); }
+        .section-header.penalties { background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.2)); }
+
+        .task-list { padding: 15px; }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+
+        .task-item:last-child { margin-bottom: 0; }
+        .task-item:hover { background: var(--bg-card-hover); }
+        .task-item.completed { opacity: 0.6; }
+        .task-item.penalty { border-left: 3px solid var(--accent-red); }
+
+        .task-checkbox {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .task-item.completed .task-checkbox {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .task-item.penalty .task-checkbox {
+            border-color: var(--accent-red);
+        }
+
+        .task-item.penalty.completed .task-checkbox {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .task-checkbox svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s;
+        }
+
+        .task-item.completed .task-checkbox svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .task-content { flex: 1; }
+        .task-title { font-weight: 600; margin-bottom: 3px; }
+        .task-item.completed .task-title { text-decoration: line-through; }
+        .task-time { font-size: 0.8rem; color: var(--text-muted); }
+
+        .task-points {
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-orange));
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .task-points.negative {
+            background: linear-gradient(135deg, var(--accent-red), #b91c1c);
+            color: #fff;
+        }
+
+        .task-points.zero {
+            background: var(--glass);
+            color: var(--text-muted);
+        }
+
+        /* Shop Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid var(--accent-yellow);
+        }
+
+        .modal h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-balance {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255,230,0,0.1);
+            border-radius: 12px;
+        }
+
+        .modal-balance .points {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-yellow);
+        }
+
+        .reward-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .reward-item:hover { background: rgba(255,255,255,0.06); }
+
+        .reward-icon { font-size: 2rem; }
+        .reward-info { flex: 1; }
+        .reward-name { font-weight: 600; margin-bottom: 3px; }
+        .reward-cost { font-size: 0.85rem; color: var(--accent-yellow); }
+
+        .reward-buy {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            border: none;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reward-buy:hover { transform: scale(1.05); }
+        .reward-buy:disabled {
+            background: #444;
+            color: #888;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .close-modal {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-white);
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover { background: rgba(255,255,255,0.1); }
+
+        /* Purchase History */
+        .history-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .history-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .history-item .date { color: var(--text-muted); }
+
+        /* Badges Section */
+        .badges-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .badges-section h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .badge {
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+
+        .badge.unlocked {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(0, 245, 255, 0.1));
+            border-color: var(--accent-green);
+        }
+
+        .badge.locked { opacity: 0.4; filter: grayscale(1); }
+        .badge-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+        .badge-name { font-size: 0.75rem; color: var(--text-muted); }
+        .badge.unlocked .badge-name { color: var(--text-white); }
+
+        /* Papa Dashboard */
+        .papa-dashboard { display: none; }
+        .papa-dashboard.active { display: block; }
+
+        .child-overview {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .child-overview h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .overview-stat {
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .overview-stat .value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .overview-stat .label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .task-overview-list { max-height: 300px; overflow-y: auto; }
+
+        .task-overview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .task-overview-item.done { border-left: 3px solid var(--accent-green); }
+        .task-overview-item.pending { border-left: 3px solid var(--accent-orange); }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-badge.done { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .status-badge.pending { background: rgba(255, 140, 0, 0.2); color: var(--accent-orange); }
+
+        /* Penalties Section (Papa) */
+        .penalties-section {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05));
+            border: 1px solid var(--accent-red);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .penalties-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--accent-red);
+            margin-bottom: 15px;
+        }
+
+        .penalty-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .penalty-btn {
+            background: var(--accent-red);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .penalty-btn:hover { transform: scale(1.05); }
+
+        .penalty-btn.applied {
+            background: var(--accent-green);
+        }
+
+        /* Sanctions Section */
+        .sanctions-section {
+            background: linear-gradient(135deg, rgba(208, 2, 27, 0.2), rgba(255, 45, 117, 0.1));
+            border: 1px solid var(--accent-pink);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .sanctions-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--accent-pink);
+            margin-bottom: 15px;
+        }
+
+        .sanction-item-control {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sanction-btn {
+            background: var(--accent-pink);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .sanction-btn:hover { transform: scale(1.05); }
+        .sanction-btn.remove { background: var(--accent-green); }
+
+        /* Weekly Goal */
+        .weekly-goal {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(0, 245, 255, 0.1));
+            border: 1px solid var(--accent-purple);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .weekly-goal h3 {
+            font-family: 'Fredoka', sans-serif;
+            margin-bottom: 15px;
+        }
+
+        .weekly-goal .goal-progress {
+            font-size: 2rem;
+            font-family: 'Fredoka', sans-serif;
+            color: var(--accent-cyan);
+        }
+
+        .weekly-goal .goal-text {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        .weekly-goal .bonus {
+            background: var(--accent-yellow);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Celebration */
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+            text-align: center;
+            animation: celebrate 1s ease;
+            pointer-events: none;
+        }
+
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        .celebration-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--accent-yellow), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 4px; }
+
+        @media (max-width: 600px) {
+            .login-title { font-size: 2rem; }
+            .profile-cards { flex-direction: column; width: 100%; }
+            .profile-card { width: 100%; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .header { flex-direction: column; align-items: flex-start; }
+            .pin-input input { width: 45px; height: 55px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-box">
+            <div class="avatar" id="passwordAvatar">👧</div>
+            <h2 id="passwordTitle">Code de Vittoria</h2>
+            <div class="pin-input">
+                <input type="password" maxlength="1" id="pin1" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" maxlength="1" id="pin2" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" maxlength="1" id="pin3" inputmode="numeric" pattern="[0-9]*">
+                <input type="password" maxlength="1" id="pin4" inputmode="numeric" pattern="[0-9]*">
+            </div>
+            <div class="password-error" id="passwordError"></div>
+            <button class="password-cancel" onclick="cancelPassword()">Annuler</button>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <h1 class="login-title">🏡 MAISON CACCIOPPOLI</h1>
+        <p class="login-subtitle">Team Vittoria & Natale</p>
+        
+        <div class="profile-cards">
+            <div class="profile-card vittoria" onclick="showPasswordModal('vittoria')">
+                <span class="profile-avatar">👧</span>
+                <div class="profile-name">Vittoria</div>
+                <div class="profile-role">14 ans</div>
+            </div>
+            
+            <div class="profile-card natale" onclick="showPasswordModal('natale')">
+                <span class="profile-avatar">👦</span>
+                <div class="profile-name">Natale Jr</div>
+                <div class="profile-role">13 ans</div>
+            </div>
+            
+            <div class="profile-card papa" onclick="showPasswordModal('papa')">
+                <span class="profile-avatar">👨</span>
+                <div class="profile-name">Papa</div>
+                <div class="profile-role">Dashboard Admin</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sanction Banner (for children) -->
+    <div class="sanction-banner" id="sanctionBanner">
+        🚨 <strong>ATTENTION</strong> - Sanctions actives :
+        <div class="sanction-list" id="sanctionList"></div>
+    </div>
+
+    <!-- Child Dashboard -->
+    <div class="dashboard" id="childDashboard">
+        <div class="header">
+            <div class="welcome-section">
+                <h1>👋 Salut <span id="userName"></span> !</h1>
+                <div class="date" id="currentDate"></div>
+                <div class="sync-status" id="syncStatus">✅ Synchronisé</div>
+            </div>
+            <div class="header-buttons">
+                <button class="shop-btn" onclick="openShop()">🛒 Shop</button>
+                <button class="refresh-btn" onclick="loadData()">🔄</button>
+                <button class="logout-btn" onclick="logout()">🚪</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard">
+            <h2>🏆 Classement de la Semaine</h2>
+            <div class="leaderboard-items" id="leaderboard"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value" id="totalPoints">0</div>
+                <div class="stat-label">Points</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-value" id="streakDays">0</div>
+                <div class="stat-label">Jours de suite</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="tasksToday">0/0</div>
+                <div class="stat-label">Aujourd'hui</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value" id="badgesCount">0</div>
+                <div class="stat-label">Badges</div>
+            </div>
+        </div>
+
+        <!-- Weekly Goal -->
+        <div class="weekly-goal">
+            <h3>🎯 Objectif de la Semaine</h3>
+            <div class="goal-progress" id="weeklyProgress">0%</div>
+            <div class="goal-text">Complète 80% des tâches cette semaine</div>
+            <div class="bonus">🎁 Bonus : +200 pts</div>
+        </div>
+
+        <!-- Level -->
+        <div class="level-section">
+            <div class="level-header">
+                <div class="level-info">
+                    <div class="level-badge" id="levelBadge">🌟</div>
+                    <div class="level-text">
+                        <h3 id="levelName">Débutant</h3>
+                        <span id="levelProgress">0 / 500 points</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Tasks -->
+        <div class="tasks-container" id="tasksContainer"></div>
+
+        <!-- Badges -->
+        <div class="badges-section">
+            <h2>🏆 Mes Badges</h2>
+            <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Papa Dashboard -->
+    <div class="dashboard papa-dashboard" id="papaDashboard">
+        <div class="header">
+            <div class="welcome-section">
+                <h1>👨 Dashboard Papa</h1>
+                <div class="date" id="papaDate"></div>
+                <div class="sync-status" id="papaSyncStatus">✅ Synchronisé</div>
+            </div>
+            <div class="header-buttons">
+                <button class="refresh-btn" onclick="loadData()">🔄 Rafraîchir</button>
+                <button class="logout-btn" onclick="logout()">🚪</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Papa -->
+        <div class="leaderboard">
+            <h2>🏆 Classement de la Semaine</h2>
+            <div class="leaderboard-items" id="papaLeaderboard"></div>
+        </div>
+
+        <div id="papaContent"></div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div class="modal-overlay" id="shopModal">
+        <div class="modal">
+            <h2>🛒 Shop des Récompenses</h2>
+            <div class="modal-balance">
+                <div>Ton solde :</div>
+                <div class="points" id="shopBalance">0 ⭐</div>
+            </div>
+            <div id="rewardsList"></div>
+            <div class="history-section">
+                <h3>📜 Mes achats</h3>
+                <div id="purchaseHistory"></div>
+            </div>
+            <button class="close-modal" onclick="closeShop()">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIG ==========
+        const API_URL = 'api/api.php';
+        
+        // Mots de passe
+        const PASSWORDS = {
+            vittoria: '1111',
+            natale: '2222',
+            papa: '0000'
+        };
+
+        // ========== DATA ==========
+        const TASKS = {
+            morning: {
+                title: "🌅 Matin (avant 7h30)",
+                icon: "🌅",
+                tasks: [
+                    { id: "wake", text: "Debout avant 7h30", points: 10 },
+                    { id: "bed", text: "Lit refait au carré", points: 10 },
+                    { id: "blinds", text: "Volets et stores relevés", points: 5 },
+                    { id: "bathroom", text: "SDB rangée", points: 10 },
+                    { id: "style", text: "Coiffé(e), habillé(e), parfumé(e)", points: 10 },
+                    { id: "breakfast", text: "Petit-déjeuner pris", points: 5 },
+                    { id: "hair_brush_am", text: "Démêlage des cheveux", points: 5 },
+                    { id: "teeth_am", text: "Dents brossées", points: 5 }
+                ]
+            },
+            afternoon: {
+                title: "📚 Après-midi (16h)",
+                icon: "📚",
+                tasks: [
+                    { id: "journal", text: "Journal de classe présenté à Papa", points: 15 },
+                    { id: "briefing", text: "Briefing des devoirs fait", points: 10 },
+                    { id: "homework", text: "Devoirs terminés", points: 20 },
+                    { id: "no_homework", text: "Pas de devoirs aujourd'hui", points: 0 }
+                ]
+            },
+            evening: {
+                title: "🌙 Soir",
+                icon: "🌙",
+                tasks: [
+                    { id: "dishes", text: "Vaisselle faite", points: 10 },
+                    { id: "dishes_dry", text: "Essuyer la vaisselle", points: 10 },
+                    { id: "clean_surfaces", text: "Nettoyer plan de travail et tables", points: 10 },
+                    { id: "animals", text: "Animaux nourris (ensemble)", points: 10 },
+                    { id: "hair_brush_pm", text: "Démêlage des cheveux", points: 5 },
+                    { id: "teeth_pm", text: "Dents brossées", points: 5 },
+                    { id: "bed21", text: "Au lit à 21h", points: 10 },
+                    { id: "reading", text: "Lecture 21h-21h30", points: 10 },
+                    { id: "lights", text: "Lumière éteinte 21h30", points: 5 }
+                ]
+            },
+            hygiene: {
+                title: "🚿 Hygiène quotidienne",
+                icon: "🚿",
+                tasks: [
+                    { id: "shower", text: "Douche prise", points: 10 },
+                    { id: "towel", text: "Serviette changée", points: 5 },
+                    { id: "cream", text: "Crème hydratante", points: 5 }
+                ]
+            },
+            dogs: {
+                title: "🐕 Balades Chiens",
+                icon: "🐕",
+                tasks: [
+                    { id: "walk_30", text: "Balade 30 minutes", points: 100 },
+                    { id: "walk_60", text: "Balade 60 minutes", points: 250 }
+                ]
+            },
+            weekend: {
+                title: "🧹 Weekend (Samedi)",
+                icon: "🧹",
+                tasks: [
+                    { id: "trash", text: "Poubelle vidée", points: 10 },
+                    { id: "vacuum", text: "Sol aspiré/balayé", points: 15 },
+                    { id: "dust", text: "Poussière faite", points: 10 },
+                    { id: "bathroom_clean", text: "SDB nettoyée (dimanche)", points: 15 }
+                ]
+            }
+        };
+
+        // Pénalités (Papa only)
+        const PENALTIES = [
+            { id: "retenue", text: "🚨 Retenue", points: -500 },
+            { id: "devoir_oublie", text: "📝 Devoir oublié", points: -100 },
+            { id: "materiel_oublie", text: "🎒 Matériel oublié", points: -100 },
+            { id: "note_negative", text: "📉 Note négative", points: -100 }
+        ];
+
+        const REWARDS = [
+            { id: "ice_cream", name: "Glace/dessert spécial", icon: "🍦", cost: 750 },
+            { id: "screen_30", name: "+30 min d'écran", icon: "🎬", cost: 1250 },
+            { id: "bedtime_late", name: "Coucher 30 min plus tard", icon: "🛏️", cost: 1500 },
+            { id: "pizza", name: "Pizza au choix", icon: "🍕", cost: 2500 },
+            { id: "game_night", name: "Soirée jeu avec Papa", icon: "🎮", cost: 3500 },
+            { id: "phone_extra", name: "+1h GSM le week-end", icon: "📱", cost: 2500 },
+            { id: "activity", name: "Activité au choix", icon: "🎨", cost: 5000 },
+            { id: "surprise", name: "Grosse surprise", icon: "🎁", cost: 10000 }
+        ];
+
+        const BADGES = [
+            { id: "early_bird", name: "Lève-tôt", icon: "🌅", desc: "7 jours à l'heure" },
+            { id: "mr_clean", name: "Mr/Mme Propre", icon: "🧼", desc: "SDB nickel 7 jours" },
+            { id: "studious", name: "Studieux", icon: "📚", desc: "Journal présenté 5 jours" },
+            { id: "chef", name: "Chef", icon: "🍽️", desc: "Vaisselle 7 jours" },
+            { id: "dog_walker", name: "Dog Walker", icon: "🐕", desc: "10 balades" },
+            { id: "streak_5", name: "5 jours", icon: "🔥", desc: "Streak de 5 jours" },
+            { id: "streak_10", name: "10 jours", icon: "💎", desc: "Streak de 10 jours" },
+            { id: "points_500", name: "500 points", icon: "🎯", desc: "Atteindre 500 pts" },
+            { id: "points_2500", name: "2500 points", icon: "🏆", desc: "Atteindre 2500 pts" },
+            { id: "points_5000", name: "5000 points", icon: "👑", desc: "Atteindre 5000 pts" }
+        ];
+
+        const LEVELS = [
+            { name: "Débutant", icon: "🌱", min: 0, max: 500 },
+            { name: "Apprenti", icon: "🌟", min: 500, max: 1500 },
+            { name: "Expert", icon: "💫", min: 1500, max: 3000 },
+            { name: "Maître", icon: "👑", min: 3000, max: 5000 },
+            { name: "Légende", icon: "🏆", min: 5000, max: Infinity }
+        ];
+
+        const SANCTIONS = [
+            { id: "all_cut_12h", name: "Tout coupé 12h (GSM + WiFi + Écrans)", icon: "🚫" },
+            { id: "all_cut_24h", name: "Tout coupé 24h (GSM + WiFi + Écrans)", icon: "⛔" },
+            { id: "confiscation", name: "Objet confisqué 24h", icon: "🧸" }
+        ];
+
+        // ========== STATE ==========
+        let currentUser = null;
+        let pendingUser = null;
+        let userData = { vittoria: null, natale: null };
+        let autoRefreshInterval = null;
+
+        // ========== PASSWORD HANDLING ==========
+        function showPasswordModal(user) {
+            pendingUser = user;
+            const modal = document.getElementById('passwordModal');
+            const avatar = document.getElementById('passwordAvatar');
+            const title = document.getElementById('passwordTitle');
+            
+            if (user === 'vittoria') {
+                avatar.textContent = '👧';
+                title.textContent = 'Code de Vittoria';
+            } else if (user === 'natale') {
+                avatar.textContent = '👦';
+                title.textContent = 'Code de Natale';
+            } else {
+                avatar.textContent = '👨';
+                title.textContent = 'Code Papa';
+            }
+            
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById('pin' + i).value = '';
+            }
+            document.getElementById('passwordError').textContent = '';
+            
+            modal.classList.add('active');
+            document.getElementById('pin1').focus();
+        }
+
+        function cancelPassword() {
+            document.getElementById('passwordModal').classList.remove('active');
+            pendingUser = null;
+        }
+
+        function checkPassword() {
+            const pin = 
+                document.getElementById('pin1').value +
+                document.getElementById('pin2').value +
+                document.getElementById('pin3').value +
+                document.getElementById('pin4').value;
+            
+            if (pin.length === 4) {
+                if (pin === PASSWORDS[pendingUser]) {
+                    document.getElementById('passwordModal').classList.remove('active');
+                    login(pendingUser);
+                } else {
+                    document.getElementById('passwordError').textContent = '❌ Code incorrect !';
+                    for (let i = 1; i <= 4; i++) {
+                        document.getElementById('pin' + i).value = '';
+                    }
+                    document.getElementById('pin1').focus();
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const pins = [
+                document.getElementById('pin1'),
+                document.getElementById('pin2'),
+                document.getElementById('pin3'),
+                document.getElementById('pin4')
+            ];
+            
+            pins.forEach((pin, index) => {
+                pin.addEventListener('input', function() {
+                    if (this.value.length === 1) {
+                        if (index < 3) {
+                            pins[index + 1].focus();
+                        } else {
+                            checkPassword();
+                        }
+                    }
+                });
+                
+                pin.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && this.value === '' && index > 0) {
+                        pins[index - 1].focus();
+                    }
+                });
+            });
+        });
+
+        // ========== API CALLS ==========
+        async function apiCall(action, params = {}) {
+            try {
+                const url = new URL(API_URL, window.location.href);
+                url.searchParams.set('action', action);
+                Object.keys(params).forEach(key => url.searchParams.set(key, params[key]));
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateSyncStatus(true);
+                    return data;
+                } else {
+                    console.error('API Error:', data.error);
+                    updateSyncStatus(false);
+                    return null;
+                }
+            } catch (error) {
+                console.error('Network Error:', error);
+                updateSyncStatus(false);
+                return null;
+            }
+        }
+
+        function updateSyncStatus(success) {
+            const status = document.getElementById('syncStatus');
+            const papaStatus = document.getElementById('papaSyncStatus');
+            if (success) {
+                if (status) { status.textContent = '✅ Synchronisé'; status.classList.remove('error'); }
+                if (papaStatus) { papaStatus.textContent = '✅ Synchronisé'; papaStatus.classList.remove('error'); }
+            } else {
+                if (status) { status.textContent = '❌ Erreur de sync'; status.classList.add('error'); }
+                if (papaStatus) { papaStatus.textContent = '❌ Erreur de sync'; papaStatus.classList.add('error'); }
+            }
+        }
+
+        // ========== INIT ==========
+        async function loadData() {
+            const result = await apiCall('getData');
+            if (result && result.data) {
+                userData = result.data;
+                if (currentUser === 'papa') {
+                    renderPapaDashboard();
+                } else if (currentUser) {
+                    renderChildDashboard();
+                }
+            }
+        }
+
+        function updateDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = new Date().toLocaleDateString('fr-FR', options);
+            const capitalizedDate = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+            const currentDateEl = document.getElementById('currentDate');
+            const papaDateEl = document.getElementById('papaDate');
+            if (currentDateEl) currentDateEl.textContent = capitalizedDate;
+            if (papaDateEl) papaDateEl.textContent = capitalizedDate;
+        }
+
+        function getTodayKey() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // ========== LOGIN/LOGOUT ==========
+        async function login(user) {
+            currentUser = user;
+            await loadData();
+            
+            document.getElementById('loginScreen').style.display = 'none';
+            
+            if (user === 'papa') {
+                document.getElementById('papaDashboard').classList.add('active');
+                renderPapaDashboard();
+            } else {
+                document.getElementById('childDashboard').classList.add('active');
+                document.getElementById('userName').textContent = user === 'vittoria' ? 'Vittoria' : 'Natale';
+                renderChildDashboard();
+                showSanctionBanner(user);
+            }
+            
+            updateDate();
+            autoRefreshInterval = setInterval(loadData, 30000);
+        }
+
+        function logout() {
+            currentUser = null;
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+                autoRefreshInterval = null;
+            }
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('childDashboard').classList.remove('active');
+            document.getElementById('papaDashboard').classList.remove('active');
+            document.getElementById('sanctionBanner').classList.remove('active');
+        }
+
+        // ========== SANCTION BANNER ==========
+        function showSanctionBanner(user) {
+            const userD = userData[user] || {};
+            const sanctions = userD.sanctions || [];
+            
+            if (sanctions.length > 0) {
+                const banner = document.getElementById('sanctionBanner');
+                const list = document.getElementById('sanctionList');
+                
+                list.innerHTML = sanctions.map(sId => {
+                    const sanction = SANCTIONS.find(s => s.id === sId);
+                    return sanction ? `<span class="sanction-item">${sanction.icon} ${sanction.name}</span>` : '';
+                }).join('');
+                
+                banner.classList.add('active');
+            } else {
+                document.getElementById('sanctionBanner').classList.remove('active');
+            }
+        }
+
+        // ========== LEADERBOARD ==========
+        function renderLeaderboard(containerId) {
+            const container = document.getElementById(containerId);
+            const vPoints = userData.vittoria?.points || 0;
+            const nPoints = userData.natale?.points || 0;
+            
+            const vittoriaWins = vPoints >= nPoints;
+            
+            container.innerHTML = `
+                <div class="leaderboard-item ${vittoriaWins ? 'winner' : ''}">
+                    <div class="avatar">👧</div>
+                    <div class="name">Vittoria</div>
+                    <div class="points">${vPoints} ⭐</div>
+                </div>
+                <div class="leaderboard-item ${!vittoriaWins ? 'winner' : ''}">
+                    <div class="avatar">👦</div>
+                    <div class="name">Natale Jr</div>
+                    <div class="points">${nPoints} ⭐</div>
+                </div>
+            `;
+        }
+
+        // ========== CHILD DASHBOARD ==========
+        function renderChildDashboard() {
+            const user = userData[currentUser] || { points: 0, streak: 0, tasks: {}, badges: [], sanctions: [] };
+            const today = getTodayKey();
+            const todayTasks = user.tasks?.[today] || {};
+
+            renderLeaderboard('leaderboard');
+
+            const points = user.points || 0;
+            document.getElementById('totalPoints').textContent = points;
+            document.getElementById('totalPoints').className = 'stat-value' + (points < 0 ? ' negative' : '');
+            document.getElementById('streakDays').textContent = user.streak || 0;
+            
+            let totalTaskCount = 0;
+            let completedCount = 0;
+            const isWeekend = [0, 6].includes(new Date().getDay());
+            
+            Object.keys(TASKS).forEach(section => {
+                if (section === 'weekend' && !isWeekend) return;
+                TASKS[section].tasks.forEach(task => {
+                    totalTaskCount++;
+                    if (todayTasks[task.id]) completedCount++;
+                });
+            });
+            
+            document.getElementById('tasksToday').textContent = `${completedCount}/${totalTaskCount}`;
+            document.getElementById('badgesCount').textContent = (user.badges || []).length;
+
+            const weeklyPct = calculateWeeklyProgress(user);
+            document.getElementById('weeklyProgress').textContent = weeklyPct + '%';
+
+            updateLevel(points);
+            renderTasks(todayTasks);
+            renderBadges(user.badges || []);
+            showSanctionBanner(currentUser);
+        }
+
+        function calculateWeeklyProgress(user) {
+            const tasks = user.tasks || {};
+            let total = 0;
+            let done = 0;
+            
+            const today = new Date();
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(today);
+                d.setDate(d.getDate() - i);
+                const key = d.toISOString().split('T')[0];
+                if (tasks[key]) {
+                    Object.values(tasks[key]).forEach(v => {
+                        total++;
+                        if (v) done++;
+                    });
+                }
+            }
+            
+            return total > 0 ? Math.round((done / total) * 100) : 0;
+        }
+
+        function updateLevel(points) {
+            const effectivePoints = Math.max(0, points);
+            const level = LEVELS.find(l => effectivePoints >= l.min && effectivePoints < l.max) || LEVELS[0];
+            const levelIndex = LEVELS.indexOf(level);
+            
+            document.getElementById('levelBadge').textContent = level.icon;
+            document.getElementById('levelName').textContent = `Niveau ${levelIndex + 1} - ${level.name}`;
+            
+            const progress = level.max === Infinity ? 100 : ((effectivePoints - level.min) / (level.max - level.min)) * 100;
+            document.getElementById('progressFill').style.width = `${Math.min(progress, 100)}%`;
+            document.getElementById('levelProgress').textContent = `${points} / ${level.max === Infinity ? '∞' : level.max} points`;
+        }
+
+        function renderTasks(todayTasks) {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            const isWeekend = [0, 6].includes(new Date().getDay());
+
+            Object.keys(TASKS).forEach(sectionKey => {
+                if (sectionKey === 'weekend' && !isWeekend) return;
+                
+                const section = TASKS[sectionKey];
+                const sectionHtml = `
+                    <div class="task-section">
+                        <div class="section-header ${sectionKey}">
+                            <span>${section.icon}</span>
+                            <span>${section.title}</span>
+                        </div>
+                        <div class="task-list">
+                            ${section.tasks.map(task => {
+                                const isCompleted = todayTasks[task.id] || false;
+                                const pointsClass = task.points === 0 ? 'zero' : (task.points < 0 ? 'negative' : '');
+                                const pointsText = task.points === 0 ? '0' : (task.points > 0 ? `+${task.points}` : task.points);
+                                return `
+                                    <div class="task-item ${isCompleted ? 'completed' : ''}" 
+                                         onclick="toggleTask('${task.id}', ${task.points}, ${isCompleted})">
+                                        <div class="task-checkbox">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div class="task-content">
+                                            <div class="task-title">${task.text}</div>
+                                        </div>
+                                        <div class="task-points ${pointsClass}">${pointsText} ⭐</div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += sectionHtml;
+            });
+        }
+
+        async function toggleTask(taskId, points, wasCompleted) {
+            const today = getTodayKey();
+            const newStatus = !wasCompleted;
+            
+            const result = await apiCall('setTask', {
+                user: currentUser,
+                date: today,
+                taskId: taskId,
+                completed: newStatus,
+                points: points
+            });
+            
+            if (result) {
+                if (newStatus && points > 0) {
+                    showCelebration(`+${points} ⭐`);
+                    createConfetti();
+                } else if (newStatus && points === 0) {
+                    showCelebration('✅');
+                }
+                await loadData();
+            }
+        }
+
+        function renderBadges(userBadges) {
+            const container = document.getElementById('badgesGrid');
+            container.innerHTML = BADGES.map(badge => {
+                const isUnlocked = userBadges.includes(badge.id);
+                return `
+                    <div class="badge ${isUnlocked ? 'unlocked' : 'locked'}">
+                        <span class="badge-icon">${badge.icon}</span>
+                        <div class="badge-name">${badge.name}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ========== SHOP ==========
+        function openShop() {
+            const user = userData[currentUser] || { points: 0, rewards: [] };
+            document.getElementById('shopBalance').textContent = `${user.points || 0} ⭐`;
+            
+            const list = document.getElementById('rewardsList');
+            list.innerHTML = REWARDS.map(reward => {
+                const canBuy = (user.points || 0) >= reward.cost;
+                return `
+                    <div class="reward-item">
+                        <div class="reward-icon">${reward.icon}</div>
+                        <div class="reward-info">
+                            <div class="reward-name">${reward.name}</div>
+                            <div class="reward-cost">${reward.cost} ⭐</div>
+                        </div>
+                        <button class="reward-buy" ${canBuy ? '' : 'disabled'} 
+                                onclick="buyReward('${reward.id}', ${reward.cost})">
+                            ${canBuy ? 'Acheter' : 'Pas assez'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            const history = document.getElementById('purchaseHistory');
+            const rewards = user.rewards || [];
+            if (rewards.length > 0) {
+                history.innerHTML = rewards.slice(-5).reverse().map(r => {
+                    const reward = REWARDS.find(x => x.id === r.id);
+                    return `
+                        <div class="history-item">
+                            <span>${reward?.icon || '🎁'} ${reward?.name || r.id}</span>
+                            <span class="date">${new Date(r.date).toLocaleDateString('fr-FR')}</span>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                history.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Aucun achat</p>';
+            }
+            
+            document.getElementById('shopModal').classList.add('active');
+        }
+
+        function closeShop() {
+            document.getElementById('shopModal').classList.remove('active');
+        }
+
+        async function buyReward(rewardId, cost) {
+            const reward = REWARDS.find(r => r.id === rewardId);
+            if (confirm(`Tu veux acheter "${reward.name}" pour ${cost} ⭐ ?`)) {
+                const result = await apiCall('buyReward', {
+                    user: currentUser,
+                    rewardId: rewardId,
+                    cost: cost
+                });
+                
+                if (result) {
+                    showCelebration(`${reward.icon} Acheté !`);
+                    await loadData();
+                    openShop();
+                }
+            }
+        }
+
+        // ========== PAPA DASHBOARD ==========
+        function renderPapaDashboard() {
+            const container = document.getElementById('papaContent');
+            container.innerHTML = '';
+            
+            renderLeaderboard('papaLeaderboard');
+            
+            ['vittoria', 'natale'].forEach(child => {
+                const user = userData[child] || { points: 0, streak: 0, tasks: {}, sanctions: [] };
+                const today = getTodayKey();
+                const todayTasks = user.tasks?.[today] || {};
+                
+                let totalTasks = 0;
+                let completedTasks = 0;
+                const isWeekend = [0, 6].includes(new Date().getDay());
+                
+                Object.keys(TASKS).forEach(section => {
+                    if (section === 'weekend' && !isWeekend) return;
+                    TASKS[section].tasks.forEach(task => {
+                        totalTasks++;
+                        if (todayTasks[task.id]) completedTasks++;
+                    });
+                });
+                
+                const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+                const level = LEVELS.findIndex(l => (user.points || 0) >= l.min && (user.points || 0) < l.max) + 1;
+                
+                const childHtml = `
+                    <div class="child-overview">
+                        <h3>${child === 'vittoria' ? '👧 Vittoria' : '👦 Natale Jr'}</h3>
+                        <div class="overview-stats">
+                            <div class="overview-stat">
+                                <div class="value">${user.points || 0}</div>
+                                <div class="label">Points</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="value">${user.streak || 0}</div>
+                                <div class="label">Streak</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="value">${percentage}%</div>
+                                <div class="label">Aujourd'hui</div>
+                            </div>
+                            <div class="overview-stat">
+                                <div class="value">${level}</div>
+                                <div class="label">Niveau</div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-overview-list">
+                            ${Object.keys(TASKS).map(sectionKey => {
+                                if (sectionKey === 'weekend' && !isWeekend) return '';
+                                return TASKS[sectionKey].tasks.map(task => {
+                                    const isDone = todayTasks[task.id] || false;
+                                    return `
+                                        <div class="task-overview-item ${isDone ? 'done' : 'pending'}">
+                                            <span>${task.text}</span>
+                                            <span class="status-badge ${isDone ? 'done' : 'pending'}">
+                                                ${isDone ? '✅ Fait' : '⏳ En attente'}
+                                            </span>
+                                        </div>
+                                    `;
+                                }).join('');
+                            }).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Penalties Section -->
+                    <div class="penalties-section">
+                        <h3>🚨 Pénalités École - ${child === 'vittoria' ? 'Vittoria' : 'Natale Jr'}</h3>
+                        ${PENALTIES.map(penalty => {
+                            const isApplied = todayTasks[penalty.id] || false;
+                            return `
+                                <div class="penalty-item">
+                                    <span>${penalty.text} (${penalty.points} pts)</span>
+                                    <button class="penalty-btn ${isApplied ? 'applied' : ''}" 
+                                            onclick="togglePenalty('${child}', '${penalty.id}', ${penalty.points}, ${isApplied})">
+                                        ${isApplied ? '✓ Appliquée' : 'Appliquer'}
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <!-- Sanctions Section -->
+                    <div class="sanctions-section">
+                        <h3>⚠️ Sanctions - ${child === 'vittoria' ? 'Vittoria' : 'Natale Jr'}</h3>
+                        ${SANCTIONS.map(sanction => {
+                            const isActive = (user.sanctions || []).includes(sanction.id);
+                            return `
+                                <div class="sanction-item-control">
+                                    <span>${sanction.icon} ${sanction.name}</span>
+                                    <button class="sanction-btn ${isActive ? 'remove' : ''}" 
+                                            onclick="toggleSanction('${child}', '${sanction.id}', ${isActive})">
+                                        ${isActive ? '✓ Retirer' : 'Activer'}
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                
+                container.innerHTML += childHtml;
+            });
+        }
+
+        async function togglePenalty(child, penaltyId, points, isApplied) {
+            const today = getTodayKey();
+            const newStatus = !isApplied;
+            
+            const result = await apiCall('setTask', {
+                user: child,
+                date: today,
+                taskId: penaltyId,
+                completed: newStatus,
+                points: points
+            });
+            
+            if (result) {
+                await loadData();
+            }
+        }
+
+        async function toggleSanction(child, sanctionId, isActive) {
+            const result = await apiCall('setSanction', {
+                user: child,
+                sanctionId: sanctionId,
+                active: !isActive
+            });
+            
+            if (result) {
+                await loadData();
+            }
+        }
+
+        // ========== EFFECTS ==========
+        function showCelebration(text) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.innerHTML = `<div class="celebration-text">${text}</div>`;
+            document.body.appendChild(celebration);
+            setTimeout(() => celebration.remove(), 1000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff2d75', '#00f5ff', '#ffe600', '#a855f7', '#22c55e'];
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { top: '-10px', opacity: 1 },
+                    { top: '100vh', opacity: 0 }
+                ], {
+                    duration: 2000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // ========== START ==========
+        updateDate();
+    </script>
+</body>
+</html>
